@@ -11,4 +11,18 @@
     <string name="InputLogin">Введите логин</string>
     <string name="InputPass">Введите пароль</string>
     <string name="Login">Войти</string>
+    <string name="ChooseDay">Выберите день недели</string>
+    <string name="ToKnow">Узнать</string>
+    <string name="DayOfTheWeek">День недели</string>
+    <string name="Weather">Погода</string>
+    <string name="Save">Сохранить</string>
+    <string-array name="daysOfTheWeek">
+        <item>Понедельник</item>
+        <item>Вторник</item>
+        <item>Среда</item>
+        <item>Четверг</item>
+        <item>Пятница</item>
+        <item>Суббота</item>
+        <item>Воскресенье</item>
+    </string-array>
 </resources>

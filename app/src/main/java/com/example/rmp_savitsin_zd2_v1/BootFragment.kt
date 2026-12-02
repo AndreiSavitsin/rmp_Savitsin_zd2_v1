@@ -43,11 +43,13 @@ class BootFragment : Fragment() {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
-        val fragmentTransaction: FragmentTransaction = parentFragmentManager.beginTransaction()
+        view.postDelayed({
+            if (!isAdded) return@postDelayed
+            val fragmentTransaction: FragmentTransaction = parentFragmentManager.beginTransaction()
 
-        fragmentTransaction.replace(R.id.fragment_container_view, LoginFragment())
-        fragmentTransaction.addToBackStack(null)
-        fragmentTransaction.commit()
+            fragmentTransaction.replace(R.id.fragment_container_view, LoginFragment())
+            fragmentTransaction.commit()
+        }, 2000)
     }
 
     companion object {
