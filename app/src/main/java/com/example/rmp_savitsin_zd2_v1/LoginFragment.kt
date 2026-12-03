@@ -130,6 +130,7 @@ class LoginFragment : Fragment() {
         val fragmentTransaction: FragmentTransaction = parentFragmentManager.beginTransaction()
 
         fragmentTransaction.replace(R.id.fragment_container_view, MenuFragment())
+        fragmentTransaction.addToBackStack(null)
         fragmentTransaction.commit()
     }
 

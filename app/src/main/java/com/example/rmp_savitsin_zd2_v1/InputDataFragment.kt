@@ -71,6 +71,7 @@ class InputDataFragment : Fragment() {
 
                 val fragmentTransaction = parentFragmentManager.beginTransaction()
                 fragmentTransaction.replace(R.id.fragment_container_view, editDataFragment)
+                fragmentTransaction.addToBackStack(null)
                 fragmentTransaction.commit()
             }
         }
