@@ -72,16 +72,14 @@ class EditDataFragment : Fragment() {
 
         val dao = AppDatabase.get(requireContext()).stepsDao()
 
-        val existing = dao.getSteps()
+
+        val existing = dao.getStepsByDate(day)
         val steps: Int
-        if (existing == null)
-        {
+        if (existing == null) {
             steps = Random.nextInt(0, 20000)
-            dao.insert(StepsEntity(id = 1, date = day, steps = steps))
-            currentRecord = dao.getSteps()
-        }
-        else
-        {
+            dao.insert(StepsEntity(date = day, steps = steps))
+            currentRecord = dao.getStepsByDate(day)
+        } else {
             steps = existing.steps
             currentRecord = existing
         }
@@ -99,7 +97,7 @@ class EditDataFragment : Fragment() {
             val record = currentRecord
             if (record == null)
             {
-                dao.insert(StepsEntity(id = 1, date = day, steps = newSteps))
+                dao.insert(StepsEntity(date = day, steps = newSteps))
             }
             else
             {

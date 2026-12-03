@@ -8,8 +8,9 @@ import androidx.room.Update
 
 @Dao
 interface StepsDao {
-    @Query("SELECT * FROM steps WHERE id = 1 LIMIT 1")
-    fun getSteps(): StepsEntity?
+
+    @Query("SELECT * FROM steps WHERE date = :date LIMIT 1")
+    fun getStepsByDate(date: String): StepsEntity?
 
     @Insert
     fun insert(steps: StepsEntity)
